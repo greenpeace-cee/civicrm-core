@@ -1641,6 +1641,7 @@ SELECT
     column_name AS column_name
 FROM information_schema.key_column_usage
 WHERE
+    table_schema = database() AND
     referenced_table_schema = database() AND
     referenced_table_name = 'civicrm_contact' AND
     referenced_column_name = 'id';
